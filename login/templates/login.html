@@ -1,0 +1,16 @@
+{% extends 'template.html' %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+<div class="page-head"><span class="eyebrow">Área restrita</span><h1>Bem-vindo de volta!</h1><p>Acesse sua conta para continuar utilizando nossa plataforma.</p></div>
+<form method="post" class="form-card">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <h2>Entrar na sua conta</h2><p class="sub">Informe seus dados de acesso abaixo</p>
+  {{ form.non_field_errors }}
+  <div class="field"><label for="{{ form.username.id_for_label }}">Usuário</label>{{ form.username }}{{ form.username.errors }}</div>
+  <div class="field"><label for="{{ form.password.id_for_label }}">Senha</label>{{ form.password }}{{ form.password.errors }}</div>
+  <div class="right"><a href="{% url 'password_reset' %}">Esqueceu sua senha?</a></div>
+  <button class="btn block" type="submit">Entrar</button>
+  <p class="form-links">Não tem uma conta? <a href="{% url 'cadastro' %}">Cadastre-se</a></p>
+</form>
+{% endblock %}

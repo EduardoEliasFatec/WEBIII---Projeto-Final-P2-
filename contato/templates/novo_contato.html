@@ -1,0 +1,12 @@
+{% extends 'template.html' %}
+{% block titulo %}Contato{% endblock %}
+{% block conteudo %}
+<div class="page-head"><span class="eyebrow">Fale conosco</span><h1>Entre em contato</h1><p>Tem alguma dúvida, sugestão ou deseja saber mais? Envie sua mensagem. Será um prazer conversar com você!</p></div>
+<form method="post" class="form-card">
+  {% csrf_token %}
+  <h2>Envie sua mensagem</h2><p class="sub">Preencha os campos abaixo para entrar em contato.</p>
+  {% include '_campos.html' %}
+  <button class="btn block" type="submit">Enviar mensagem</button>
+</form>
+<p class="form-links">Simples por entrar em contato conosco!</p>
+{% endblock %}

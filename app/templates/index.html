@@ -1,0 +1,20 @@
+{% extends 'template.html' %}
+{% block titulo %}Home{% endblock %}
+{% block conteudo %}
+<section class="hero">
+  <span class="eyebrow">Python web framework</span>
+  <h1>Bem-vindo ao mundo Django!</h1>
+  <p>Desenvolva aplicações web modernas, seguras e escaláveis utilizando um dos frameworks Python mais populares do mundo.</p>
+  <a class="btn" href="{% url 'quem_somos' %}">Conheça o Django</a>
+</section>
+<h2 class="sec">O que é Django?</h2>
+<p class="sub">Django é um framework web de alto nível escrito em Python, criado para facilitar o desenvolvimento rápido, seguro e organizado de aplicações para a internet. Ele oferece diversas ferramentas prontas, permitindo que desenvolvedores concentrem seus esforços na lógica de funcionalidades, sem precisar construir tudo do zero.</p>
+<h2 class="sec">Por que utilizar Django?</h2>
+<div class="grid2">
+  <div class="feature"><h3>Segurança</h3><p>Possui mecanismos que ajudam a proteger aplicações contra ataques comuns, como CSRF e SQL Injection.</p></div>
+  <div class="feature"><h3>Rapidez</h3><p>Oferece ferramentas integradas que aceleram o desenvolvimento de aplicações web.</p></div>
+  <div class="feature"><h3>Python</h3><p>Utiliza a linguagem Python, conhecida por sua simplicidade, legibilidade e versatilidade.</p></div>
+  <div class="feature"><h3>Administração</h3><p>Disponibiliza um painel administrativo automático para facilitar o gerenciamento dos dados.</p></div>
+</div>
+<div class="callout"><h3>Comece a desenvolver!</h3><p class="sub" style="margin:4px 0 0">Com Django, você tem uma base poderosa para transformar ideias em aplicações web completas.</p></div>
+{% endblock %}

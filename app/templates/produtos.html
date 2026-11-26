@@ -1,0 +1,38 @@
+{% extends 'template.html' %}
+{% block titulo %}Produtos{% endblock %}
+{% block conteudo %}
+<div class="page-head">
+  <span class="eyebrow">Nosso catálogo</span>
+  <h1>Produtos e Serviços</h1>
+  <p>Confira nossos produtos e descubra opções selecionadas especialmente para você.</p>
+</div>
+<h2 class="sec">Serviços da Nossa Loja</h2>
+<p class="sub">Produtos cadastrados diretamente em nosso site.</p>
+<div class="cards">
+  {% for s in servicos %}
+  <div class="card">
+    <div class="img">{% if s.imagem %}<img src="{{ s.imagem.url }}" alt="{{ s.nome }}">{% endif %}</div>
+    <div class="body">
+      <h3>{{ s.nome }}</h3>
+      <p>{{ s.descricao }}</p>
+      <div class="price">R$ {{ s.preco|floatformat:2 }}</div>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'comprar' s.id %}">{% csrf_token %}<button class="btn sm" type="submit">Comprar</button></form>
+      {% else %}
+        <a class="btn sm" href="{% url 'login' %}?next={% url 'produtos' %}">Entre para comprar</a>
+      {% endif %}
+    </div>
+  </div>
+  {% empty %}<p class="empty">Nenhum serviço disponível no momento.</p>{% endfor %}
+</div>
+<h2 class="sec">Filmes e Séries da TVmaze</h2>
+<p class="sub">Confira também filmes e séries disponíveis na TVmaze.</p>
+<div class="cards">
+  {% for p in produtos_api %}
+  <div class="card">
+    <div class="img"><img src="{{ p.image.medium }}" alt="{{ p.title }}" loading="lazy"></div>
+    <div class="body"><h3>{{ p.name }}</h3><p>Nota {{ p.rating.average }}</p><a href="{{ p.url }}" class="btn sm"> Ver Na TVmaze</a></div>
+  </div>
+  {% empty %}<p class="empty">Os filmes e séries da TVmaze estão indisponíveis agora. Tente novamente mais tarde.</p>{% endfor %}
+</div>
+{% endblock %}

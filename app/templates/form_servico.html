@@ -1,0 +1,13 @@
+{% extends 'template.html' %}
+{% block titulo %}{% if editando %}Editar{% else %}Cadastrar{% endif %} Serviço{% endblock %}
+{% block conteudo %}
+<div class="page-head"><span class="eyebrow">Gerenciamento</span><h1>{% if editando %}Editar Serviço{% else %}Cadastrar Serviço{% endif %}</h1>
+  <p>{% if editando %}Atualize as informações do serviço cadastrado no catálogo.{% else %}Preencha as informações abaixo para adicionar um serviço ao catálogo.{% endif %}</p></div>
+<form method="post" enctype="multipart/form-data" class="form-card wide">
+  {% csrf_token %}
+  <h2>Informações do Serviço</h2><p class="sub">Informe os dados necessários.</p>
+  {% include '_campos.html' %}
+  <div class="stack"><button class="btn block" type="submit">{% if editando %}Salvar Alterações{% else %}Cadastrar Serviço{% endif %}</button>
+  <a class="btn soft block" href="{% url 'servicos' %}">Cancelar</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'template.html' %}
+{% block titulo %}Relatórios{% endblock %}
+{% block conteudo %}
+<span class="eyebrow">Análise de dados</span>
+<h1 style="color:var(--green);font-size:1.5rem">Relatórios de Serviços</h1>
+<p class="sub">Acompanhe os dados e a situação dos serviços cadastrados na plataforma.</p>
+<div class="stats">
+  <div class="stat"><small>Cadastrados</small><strong>{{ total }}</strong><br><small style="text-transform:none">Total de serviços</small></div>
+  <div class="stat"><small>Disponíveis</small><strong>{{ ativos }}</strong><br><small style="text-transform:none">Serviços ativos</small></div>
+  <div class="stat"><small>Indisponíveis</small><strong>{{ inativos }}</strong><br><small style="text-transform:none">Serviços inativos</small></div>
+</div>
+<h2 class="sec">Visão geral</h2>
+<div class="charts">
+  <div class="panel"><h3 style="color:var(--green)">Serviços por categoria</h3><div class="chartbox"><canvas id="gCategorias"></canvas></div></div>
+  <div class="panel"><h3 style="color:var(--green)">Situação dos serviços</h3><div class="chartbox"><canvas id="gStatus"></canvas></div></div>
+</div>
+{{ labels|json_script:"labels" }}{{ valores|json_script:"valores" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const labels = JSON.parse(document.getElementById('labels').textContent);
+const valores = JSON.parse(document.getElementById('valores').textContent);
+new Chart(document.getElementById('gCategorias'), {type:'bar',
+  data:{labels:labels,datasets:[{label:'Serviços',data:valores,backgroundColor:'#0c4b33'}]},
+  options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+new Chart(document.getElementById('gStatus'), {type:'doughnut',
+  data:{labels:['Ativos','Inativos'],datasets:[{data:[{{ ativos }},{{ inativos }}],backgroundColor:['#0c4b33','#d1a45b']}]},
+  options:{maintainAspectRatio:false,cutout:'60%'}});
+</script>
+<p class="back"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+{% endblock %}

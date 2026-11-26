@@ -1,0 +1,42 @@
+{% extends 'template.html' %}
+{% block titulo %}Serviços{% endblock %}
+{% block conteudo %}
+<div class="toolbar"><div><span class="eyebrow">Painel administrativo</span><h1>Gerenciamento de Serviços</h1><p class="sub" style="margin:0">Gerencie, consulte e acompanhe seus serviços.</p></div>
+  <a class="btn" href="{% url 'add_servico' %}">+ Novo Serviço</a></div>
+<div class="stats">
+  <div class="stat"><small>Total de serviços</small><strong>{{ total }}</strong></div>
+  <div class="stat"><small>Menor preço</small><strong>{% if menor is not None %}R$ {{ menor|floatformat:2 }}{% else %}—{% endif %}</strong></div>
+  <div class="stat"><small>Maior preço</small><strong>{% if maior is not None %}R$ {{ maior|floatformat:2 }}{% else %}—{% endif %}</strong></div>
+  <div class="stat"><small>Situação</small><strong>{{ ativos }} ativo{{ ativos|pluralize }} / {{ inativos }} inativo{{ inativos|pluralize }}</strong></div>
+</div>
+<div class="panel">
+  <h3 style="color:var(--green)">Filtros e pesquisa</h3>
+  <p class="sub">Encontre rapidamente o serviço desejado.</p>
+  <form method="get" class="searchrow">
+    <input type="text" name="busca" placeholder="Pesquisar serviço pelo nome..." value="{{ busca }}">
+    <button class="btn" type="submit">Buscar</button>
+  </form>
+  <div class="fgroup"><b>Filtrar por categoria</b>{% for f in filtros_categoria %}<a class="chip {% if f.ativo %}on{% endif %}" href="{{ f.url }}">{{ f.nome }}</a>{% endfor %}</div>
+  <div class="fgroup"><b>Filtrar por preço</b>{% for f in filtros_preco %}<a class="chip {% if f.ativo %}on{% endif %}" href="{{ f.url }}">{{ f.nome }}</a>{% endfor %}</div>
+  <div class="fgroup"><b>Ordenar serviços</b>{% for f in filtros_ordem %}<a class="chip {% if f.ativo %}on{% endif %}" href="{{ f.url }}">{{ f.nome }}</a>{% endfor %}<a class="chip clear" href="{% url 'servicos' %}">Limpar filtros</a></div>
+</div>
+<div class="panel">
+  <h3 style="color:var(--green)">Serviços cadastrados</h3>
+  <p class="sub">Lista de serviços disponíveis no sistema.</p>
+  <table>
+    <thead><tr><th>Imagem</th><th>Serviço</th><th>Descrição</th><th>Categoria</th><th>Preço</th><th>Status</th><th>Ações</th></tr></thead>
+    <tbody>
+    {% for s in servicos %}
+      <tr>
+        <td>{% if s.imagem %}<img class="thumb" src="{{ s.imagem.url }}" alt="">{% endif %}</td>
+        <td><b>{{ s.nome }}</b></td><td>{{ s.descricao|truncatechars:50 }}</td><td>{{ s.categoria|default:"—" }}</td>
+        <td><b>R$ {{ s.preco|floatformat:2 }}</b></td><td>{% if s.ativo %}Ativo{% else %}Inativo{% endif %}</td>
+        <td class="acoes"><a class="btn soft sm" href="{% url 'edit_servico' s.id %}">Editar</a>
+          <form method="post" action="{% url 'del_servico' s.id %}" onsubmit="return confirm('Deseja realmente excluir este serviço?');">{% csrf_token %}<button class="btn danger sm" type="submit">Excluir</button></form></td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="empty">Nenhum serviço encontrado.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="back"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+{% endblock %}

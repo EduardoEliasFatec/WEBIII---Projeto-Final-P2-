@@ -1,0 +1,15 @@
+{% extends 'template.html' %}
+{% block titulo %}Meus Pedidos{% endblock %}
+{% block conteudo %}
+<div class="toolbar"><div><h1>Meus Pedidos</h1><p class="sub" style="margin:0">Acompanhe os serviços que você adquiriu.</p></div>
+  <a class="btn" href="{% url 'produtos' %}">Continuar comprando</a></div>
+{% for p in pedidos %}
+<div class="order">
+  {% if p.imagem %}<img src="{{ p.imagem }}" alt="{{ p.nome }}">{% endif %}
+  <div class="info"><b>{{ p.nome }}</b><small>{{ p.descricao|truncatechars:80 }}</small><small>Comprado em: {{ p.criado_em|date:"d/m/Y H:i" }}</small></div>
+  <div class="val">R$ {{ p.preco|floatformat:2 }}</div>
+</div>
+{% empty %}<p class="empty">Você ainda não fez nenhum pedido.</p>{% endfor %}
+{% if pedidos %}<div class="panel total"><span>Total das compras</span><span>R$ {{ total|floatformat:2 }}</span></div>{% endif %}
+<p class="back"><a href="{% url 'dashboard' %}">Voltar ao dashboard</a></p>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'template.html' %}
+{% block titulo %}Quem Somos{% endblock %}
+{% block conteudo %}
+<div class="page-head">
+  <h1>Quem Somos</h1>
+  <p>Conheça nossa equipe! Somos pessoas dedicadas, trabalhando juntas para desenvolver soluções e compartilhar conhecimento.</p>
+</div>
+{% if erro %}<div class="msg error">{{ erro }}</div>{% endif %}
+<div class="cards team">
+  {% for i in integrantes %}
+  <div class="card">
+    <div class="photo">{% if i.foto_url %}<img src="{{ i.foto_url }}" alt="{{ i.nome }}">{% endif %}</div>
+    <div class="body">
+      <h3>{{ i.nome }}</h3>
+      <div><span class="badge">{{ i.cargo }}</span></div>
+      <p>{{ i.biografia }}</p>
+    </div>
+  </div>
+  {% empty %}{% if not erro %}<p class="empty">Nenhum integrante cadastrado.</p>{% endif %}{% endfor %}
+</div>
+{% endblock %}

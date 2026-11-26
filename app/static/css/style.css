@@ -1,0 +1,290 @@
+:root{--dark:#0a2e20;--green:#0c4b33;--accent:#3dba84;--accent-soft:#e6f2ec;--bg:#f4f6f5;--text:#17302a;--muted:#6b7f77;--danger:#c0392b;--danger-soft:#fdeceb;--radius:10px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--green);text-decoration:none}
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:32px 20px 56px}
+/* header */
+.topbar{background:var(--dark);color:#fff}
+.topbar .in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{color:#fff;font-weight:700;font-size:1.1rem}
+.topbar nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.topbar nav a,.topbar nav button{color:#fff;font-size:.82rem;padding:7px 12px;border-radius:6px;background:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.topbar nav a:hover{background:rgba(255,255,255,.1)}
+.topbar nav .cta{background:var(--accent);color:var(--dark);font-weight:700}
+.topbar nav .cta:hover{background:#52c996}
+.topbar nav .ghost{border-color:rgba(255,255,255,.4)}
+.topbar nav form{display:inline}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:20px}
+/* mensagens */
+.msg{padding:12px 16px;border-radius:8px;margin-bottom:14px;font-size:.9rem;background:var(--accent-soft);border-left:4px solid var(--accent)}
+.msg.error{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+/* tipografia */
+.eyebrow{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.page-head{text-align:center;margin-bottom:28px}
+.page-head h1{font-size:1.8rem;color:var(--green)}
+.page-head p{color:var(--muted);font-size:.92rem;max-width:520px;margin:6px auto 0}
+h2.sec{color:var(--green);font-size:1.15rem;margin:30px 0 4px}
+.sub{color:var(--muted);font-size:.85rem;margin-bottom:14px}
+/* botões */
+.btn{display:inline-block;background:var(--green);color:#fff;border:0;padding:10px 18px;border-radius:7px;font-weight:600;font-size:.88rem;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--dark)}
+.btn.block{display:block;width:100%;text-align:center}
+.btn.soft{background:var(--accent-soft);color:var(--green)}
+.btn.soft:hover{background:#d4e9de}
+.btn.sm{padding:5px 11px;font-size:.76rem}
+.btn.danger{background:var(--danger-soft);color:var(--danger)}
+.btn.danger:hover{background:#f9d3cf}
+.chip{display:inline-block;background:var(--accent-soft);color:var(--green);padding:5px 12px;border-radius:6px;font-size:.78rem;font-weight:600;margin:3px 4px 3px 0;border:1px solid transparent}
+.chip.on{background:var(--green);color:#fff}
+.chip.clear{background:var(--danger-soft);color:var(--danger)}
+/* hero */
+.hero{background:var(--dark);color:#fff;border-radius:var(--radius);padding:36px 32px;margin-bottom:28px}
+.hero h1{color:var(--accent);font-size:2rem;margin:8px 0 12px}
+.hero p{max-width:520px;opacity:.9;margin-bottom:18px}
+.hero .btn{background:var(--accent);color:var(--dark)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.feature{background:#fff;border-left:3px solid var(--accent);border-radius:8px;padding:16px 18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.feature h3{font-size:.95rem;color:var(--green);margin-bottom:4px}
+.feature p{font-size:.85rem;color:var(--muted)}
+.callout{background:var(--accent-soft);border-radius:var(--radius);padding:20px 22px;margin-top:22px}
+.callout h3{color:var(--green)}
+/* cards de produto/equipe */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.card{background:#fff;border-radius:var(--radius);box-shadow:0 2px 8px rgba(0,0,0,.07);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card .img{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;padding:14px}
+.card .img img{max-width:100%;max-height:100%;object-fit:contain}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:.88rem;color:var(--text)}
+.card p{font-size:.78rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .price{font-weight:700;color:var(--green);margin-top:auto}
+.team .card{text-align:center}
+.team .photo{aspect-ratio:1/1;background:var(--accent-soft)}
+.team .photo img{width:100%;height:100%;object-fit:cover}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--green);font-size:.7rem;font-weight:700;padding:2px 10px;border-radius:20px}
+/* formulários */
+.form-card{background:#fff;border-radius:var(--radius);border-top:3px solid var(--accent);box-shadow:0 4px 18px rgba(0,0,0,.07);padding:26px;max-width:520px;margin:0 auto}
+.form-card.wide{max-width:600px}
+.form-card h2{color:var(--green);font-size:1.15rem}
+.form-card .sub{margin-bottom:16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.78rem;font-weight:700;color:var(--green);margin-bottom:5px}
+.form-card input[type=text],.form-card input[type=email],.form-card input[type=password],.form-card input[type=number],.form-card input[type=url],.form-card input[type=tel],.form-card select,.form-card textarea{width:100%;padding:10px 12px;border:1px solid #d9e2de;border-radius:7px;font-size:.9rem;font-family:inherit;background:#fff}
+.form-card input:focus,.form-card select:focus,.form-card textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(61,186,132,.18)}
+.help{font-size:.72rem;color:var(--muted);margin-top:4px}
+.help ul{margin-left:16px}
+.errorlist{list-style:none;color:var(--danger);font-size:.78rem;margin-top:4px}
+.form-links{text-align:center;font-size:.84rem;margin-top:16px;color:var(--muted)}
+.form-links a{font-weight:700}
+.right{text-align:right;margin:-6px 0 14px;font-size:.78rem}
+.right a{font-weight:700}
+.stack{display:grid;gap:8px;margin-top:6px}
+/* tabelas */
+.panel{background:#fff;border-radius:var(--radius);border-top:3px solid var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.06);padding:18px;margin-bottom:18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+thead th{background:var(--dark);color:#fff;text-align:left;padding:10px 12px;font-size:.74rem}
+tbody td{padding:10px 12px;border-bottom:1px solid #edf1ef;vertical-align:middle}
+td img.thumb{width:42px;height:42px;object-fit:contain;border-radius:6px}
+td img.avatar{width:36px;height:36px;border-radius:50%;object-fit:cover}
+td.acoes{white-space:nowrap}
+td.acoes form{display:inline}
+.toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar h1{color:var(--green);font-size:1.45rem}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:8px;border-top:3px solid var(--accent);padding:14px 16px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.stat small{display:block;font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.stat strong{font-size:1.4rem;color:var(--green)}
+.stat.dark{background:var(--dark);border-top-color:var(--accent)}
+.stat.dark small{color:#9fc7b6}.stat.dark strong{color:var(--accent)}
+.searchrow{display:flex;gap:8px;margin-bottom:12px}
+.searchrow input{flex:1;padding:9px 12px;border:1px solid #d9e2de;border-radius:7px;font-family:inherit}
+.fgroup{margin-top:10px}.fgroup b{display:block;font-size:.76rem;color:var(--green);margin-bottom:2px}
+/* dashboard */
+.dash-hero{background:var(--dark);color:#fff;border-radius:var(--radius);padding:26px 28px;margin-bottom:24px;border:1px solid var(--accent)}
+.dash-hero h1{font-size:1.6rem;margin-top:6px}
+.dash-hero p{opacity:.85;font-size:.88rem}
+.dash-card{background:#fff;border-radius:var(--radius);padding:18px 20px;border-bottom:3px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.06);display:block;color:inherit}
+.dash-card:hover{box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.dash-card h3{color:var(--green);font-size:1.1rem;margin:2px 0 4px}
+.dash-card p{font-size:.8rem;color:var(--muted);margin-bottom:12px}
+.dash-card span.go{font-weight:700;font-size:.8rem;color:var(--green)}
+.back{text-align:center;margin-top:18px;font-size:.84rem;font-weight:700}
+/* pedidos */
+.order{background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);padding:12px 16px;display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.order img{width:56px;height:56px;object-fit:contain}
+.order .info{flex:1}.order .info b{display:block}.order .info small{color:var(--muted);display:block;font-size:.76rem}
+.order .val{font-weight:700;color:var(--green)}
+.total{display:flex;justify-content:space-between;padding:16px;font-weight:700}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.chartbox{position:relative;height:280px}
+.empty{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:640px){.hero{padding:26px 20px}.hero h1{font-size:1.5rem}}
+
+/* =====================================================================
+   ANIMAÇÕES — baseadas em SENO e COSSENO
+   · easing senoidal (easeInOutSine / easeOutSine) em todas as transições
+   · entrada em "onda": cada item chega deslocado por sin()/cos() do seu índice
+   · fundo e detalhes que orbitam em círculo/elipse com sin() e cos()
+   · esmaecer sutil: ao focar um item, os vizinhos escurecem levemente
+   · troca de página com fade suave (View Transitions)
+   ===================================================================== */
+:root{
+  --sine-in-out:cubic-bezier(.37,0,.63,1);
+  --sine-out:cubic-bezier(.61,1,.88,1);
+  --sine-in:cubic-bezier(.12,0,.39,0);
+}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+html{scroll-behavior:smooth}
+
+@keyframes orbit{to{--a:360deg}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes sway{from{opacity:0;transform:translate(0,-12px)}to{opacity:1;transform:none}}
+/* onda: deslocamento inicial varia com sin()/cos() do índice --i */
+@keyframes wave{
+  from{opacity:0;transform:translate(calc(cos(var(--i,1) * 1.3) * 22px),calc(30px + sin(var(--i,1) * 1.3) * 14px)) scale(.96)}
+  to{opacity:1;transform:none}
+}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes vtOut{to{opacity:.25;transform:translateY(-8px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(14px)}}
+
+/* ---- troca de página: só o conteúdo esmaece, o menu fica parado ---- */
+@view-transition{navigation:auto}
+.topbar{view-transition-name:topbar}
+main{view-transition-name:conteudo}
+::view-transition-old(conteudo){animation:vtOut .35s var(--sine-in) both}
+::view-transition-new(conteudo){animation:vtIn .7s var(--sine-out) both}
+::view-transition-group(topbar){animation-duration:0s}
+
+/* ---- fundo vivo: dois brilhos suaves orbitando (seno/cosseno) ---- */
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;animation:orbit 40s linear infinite}
+body::before{width:560px;height:560px;top:-160px;right:-140px;background:radial-gradient(circle,rgba(61,186,132,.20),transparent 68%);
+  translate:calc(sin(var(--a)) * 90px) calc(cos(var(--a)) * 60px)}
+body::after{width:520px;height:520px;bottom:-200px;left:-160px;background:radial-gradient(circle,rgba(12,75,51,.13),transparent 68%);
+  translate:calc(cos(var(--a) * 2) * 70px) calc(sin(var(--a)) * 80px);animation-duration:55s;animation-direction:reverse}
+
+/* ---- entrada das páginas ---- */
+.topbar{animation:drop .8s var(--sine-out) backwards}
+main > .page-head,main > .toolbar,main > .hero,main > .dash-hero{animation:rise 1s var(--sine-out) backwards}
+main > .stats,main > .panel,main > .callout,main > .charts,main > .form-card,main > .grid2,main > h2.sec,main > .sub,main > .order{animation:rise 1s var(--sine-out) .12s backwards}
+.msg{animation:sway .8s var(--sine-out) backwards}
+footer{animation:rise 1.2s var(--sine-out) .4s backwards}
+
+/* ---- índices para a onda ---- */
+:is(.cards,.grid2,.stats,.charts) >:nth-child(1){--i:1}:is(.cards,.grid2,.stats,.charts) >:nth-child(2){--i:2}:is(.cards,.grid2,.stats,.charts) >:nth-child(3){--i:3}:is(.cards,.grid2,.stats,.charts) >:nth-child(4){--i:4}:is(.cards,.grid2,.stats,.charts) >:nth-child(5){--i:5}:is(.cards,.grid2,.stats,.charts) >:nth-child(6){--i:6}:is(.cards,.grid2,.stats,.charts) >:nth-child(7){--i:7}:is(.cards,.grid2,.stats,.charts) >:nth-child(8){--i:8}:is(.cards,.grid2,.stats,.charts) >:nth-child(9){--i:9}:is(.cards,.grid2,.stats,.charts) >:nth-child(10){--i:10}:is(.cards,.grid2,.stats,.charts) >:nth-child(11){--i:11}:is(.cards,.grid2,.stats,.charts) >:nth-child(12){--i:12}:is(.cards,.grid2,.stats,.charts) >:nth-child(n+13){--i:12}
+tbody > tr:nth-child(1){--i:1}tbody > tr:nth-child(2){--i:2}tbody > tr:nth-child(3){--i:3}tbody > tr:nth-child(4){--i:4}tbody > tr:nth-child(5){--i:5}tbody > tr:nth-child(6){--i:6}tbody > tr:nth-child(7){--i:7}tbody > tr:nth-child(8){--i:8}tbody > tr:nth-child(9){--i:9}tbody > tr:nth-child(10){--i:10}tbody > tr:nth-child(11){--i:11}tbody > tr:nth-child(12){--i:12}tbody > tr:nth-child(n+13){--i:12}
+.form-card > .field:nth-child(1){--i:1}.form-card > .field:nth-child(2){--i:2}.form-card > .field:nth-child(3){--i:3}.form-card > .field:nth-child(4){--i:4}.form-card > .field:nth-child(5){--i:5}.form-card > .field:nth-child(6){--i:6}.form-card > .field:nth-child(7){--i:7}.form-card > .field:nth-child(8){--i:8}.form-card > .field:nth-child(9){--i:9}.form-card > .field:nth-child(10){--i:10}.form-card > .field:nth-child(11){--i:11}.form-card > .field:nth-child(12){--i:12}.form-card > .field:nth-child(n+13){--i:12}
+
+/* ---- itens que chegam em onda ---- */
+:is(.cards,.grid2,.stats,.charts) > *{animation:wave 1.1s var(--sine-out) calc(var(--i,1) * .09s) backwards}
+tbody > tr{animation:wave .9s var(--sine-out) calc(var(--i,1) * .07s) backwards}
+.form-card > .field{animation:wave .9s var(--sine-out) calc(var(--i,1) * .08s + .15s) backwards}
+.order{animation:wave 1s var(--sine-out) backwards}
+
+/* ---- topo e links ---- */
+.topbar nav a,.topbar nav button{transition:transform .6s var(--sine-in-out),background .5s var(--sine-in-out),color .5s var(--sine-in-out),box-shadow .6s var(--sine-in-out)}
+.topbar nav a:not(.cta){position:relative}
+.topbar nav a:not(.cta)::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--sine-in-out)}
+.topbar nav a:not(.cta):hover::after{transform:scaleX(1)}
+.topbar nav .cta:hover,.topbar nav .ghost:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.brand{transition:letter-spacing .7s var(--sine-in-out),color .5s}
+.brand:hover{letter-spacing:.06em;color:var(--accent)}
+.form-links a,.right a,.back a{position:relative;transition:color .5s var(--sine-in-out)}
+.form-links a::after,.right a::after,.back a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--sine-in-out)}
+.form-links a:hover::after,.right a:hover::after,.back a:hover::after{transform:scaleX(1)}
+.form-links a:hover,.right a:hover,.back a:hover{color:var(--accent)}
+
+/* ---- botões e chips ---- */
+.btn{position:relative;overflow:hidden;transition:transform .6s var(--sine-in-out),box-shadow .6s var(--sine-in-out),background .5s var(--sine-in-out),color .5s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 24px rgba(12,75,51,.28)}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.2s}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-20deg);transition:left 1s var(--sine-in-out)}
+.btn:hover::after{left:130%}
+.chip{transition:transform .6s var(--sine-in-out),background .5s var(--sine-in-out),color .5s,box-shadow .6s var(--sine-in-out)}
+.chip:hover{transform:translateY(-2px) scale(1.05);background:var(--accent);color:var(--dark);box-shadow:0 6px 14px rgba(61,186,132,.35)}
+.chip.on:hover{background:var(--dark);color:#fff}
+.chip.clear:hover{background:var(--danger);color:#fff;box-shadow:0 6px 14px rgba(192,57,43,.3)}
+
+/* ---- hero / dashboard: brilho + anéis que orbitam ---- */
+.hero,.dash-hero{position:relative;overflow:hidden;background-image:linear-gradient(115deg,var(--dark) 0%,#0f4430 40%,var(--dark) 80%);background-size:200% 100%;
+  animation:rise 1s var(--sine-out) backwards,shimmer 16s linear infinite;transition:box-shadow .7s var(--sine-in-out),transform .7s var(--sine-in-out)}
+.hero:hover,.dash-hero:hover{box-shadow:0 18px 38px rgba(10,46,32,.32);transform:translateY(-3px)}
+.hero > *,.dash-hero > *{position:relative;z-index:1}
+.hero::before,.hero::after,.dash-hero::before,.dash-hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;animation:orbit 18s linear infinite}
+.hero::before,.dash-hero::before{width:230px;height:230px;right:-50px;top:-70px;border:2px solid rgba(61,186,132,.28);
+  translate:calc(sin(var(--a)) * 26px) calc(cos(var(--a)) * 18px)}
+.hero::after,.dash-hero::after{width:120px;height:120px;right:90px;bottom:-40px;background:radial-gradient(circle,rgba(61,186,132,.35),transparent 70%);
+  translate:calc(cos(var(--a) * 2) * 30px) calc(sin(var(--a) * 3) * 14px);animation-duration:24s;animation-direction:reverse}
+.hero h1{animation:rise 1.1s var(--sine-out) .15s backwards}
+.hero p{animation:rise 1.1s var(--sine-out) .3s backwards}
+.hero .btn{animation:rise 1.1s var(--sine-out) .45s backwards}
+
+/* ---- cards ---- */
+.card{transition:transform .7s var(--sine-in-out),box-shadow .7s var(--sine-in-out),opacity .6s var(--sine-in-out),filter .6s var(--sine-in-out)}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 36px rgba(10,46,32,.2)}
+.card .img img,.team .photo img{transition:transform 1s var(--sine-in-out)}
+.card:hover .img img{transform:scale(1.08)}
+.team .photo{overflow:hidden}
+.team .card:hover .photo img{transform:scale(1.07)}
+.card .badge{transition:background .5s,color .5s}
+.card:hover .badge{background:var(--accent);color:var(--dark)}
+
+.feature{transition:transform .7s var(--sine-in-out),box-shadow .7s var(--sine-in-out),border-width .5s,opacity .6s,filter .6s}
+.feature:hover{transform:translateX(8px);box-shadow:0 12px 24px rgba(10,46,32,.14);border-left-width:6px}
+.dash-card{transition:transform .7s var(--sine-in-out),box-shadow .7s var(--sine-in-out),opacity .6s var(--sine-in-out),filter .6s}
+.dash-card:hover{transform:translateY(-7px);box-shadow:0 20px 36px rgba(10,46,32,.2)}
+.dash-card .go{display:inline-block;transition:transform .7s var(--sine-in-out),color .5s}
+.dash-card:hover .go{transform:translateX(9px);color:var(--accent)}
+.dash-card h3{transition:color .5s}
+.dash-card:hover h3{color:var(--accent)}
+.callout{transition:transform .7s var(--sine-in-out),box-shadow .7s var(--sine-in-out)}
+.callout:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(61,186,132,.25)}
+
+.stat{transition:transform .7s var(--sine-in-out),box-shadow .7s var(--sine-in-out),border-top-color .5s,opacity .6s,filter .6s}
+.stat:hover{transform:translateY(-6px);box-shadow:0 16px 28px rgba(10,46,32,.16);border-top-color:var(--green)}
+.panel{transition:box-shadow .7s var(--sine-in-out),transform .7s var(--sine-in-out)}
+.panel:hover{box-shadow:0 12px 28px rgba(10,46,32,.12)}
+.charts .panel:hover{transform:translateY(-4px)}
+
+/* ---- tabelas e pedidos ---- */
+tbody tr{transition:background .6s var(--sine-in-out),opacity .6s var(--sine-in-out)}
+tbody tr:hover{background:var(--accent-soft)}
+td img.thumb,td img.avatar{transition:transform .8s var(--sine-in-out)}
+tbody tr:hover td img.thumb{transform:scale(1.2) rotate(3deg)}
+tbody tr:hover td img.avatar{transform:scale(1.15)}
+.order{transition:transform .7s var(--sine-in-out),box-shadow .7s var(--sine-in-out)}
+.order:hover{transform:translateX(8px);box-shadow:0 12px 24px rgba(10,46,32,.14)}
+.order img{transition:transform .8s var(--sine-in-out)}
+.order:hover img{transform:scale(1.1) rotate(-3deg)}
+.total span:last-child{display:inline-block;transition:transform .7s var(--sine-in-out),color .5s}
+.total:hover span:last-child{transform:scale(1.1);color:var(--accent)}
+
+/* ---- formulários ---- */
+.form-card{transition:box-shadow .7s var(--sine-in-out),transform .7s var(--sine-in-out)}
+.form-card:hover{box-shadow:0 14px 32px rgba(10,46,32,.13)}
+.form-card input,.form-card select,.form-card textarea,.searchrow input{transition:border-color .5s var(--sine-in-out),box-shadow .6s var(--sine-in-out),background .5s}
+.form-card input:hover,.form-card select:hover,.form-card textarea:hover{border-color:var(--accent)}
+.form-card input:focus,.form-card select:focus,.form-card textarea:focus,.searchrow input:focus{background:#fbfffd}
+.searchrow input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(61,186,132,.18)}
+.field label{transition:color .5s var(--sine-in-out)}
+.field:focus-within label{color:var(--accent)}
+.errorlist{animation:sway .6s var(--sine-out) backwards}
+
+/* ---- ESMAECER SUTIL: ao focar um item, os vizinhos recuam ---- */
+@media (hover:hover){
+  .cards:has(> :hover) > :not(:hover),
+  .grid2:has(> :hover) > :not(:hover),
+  .stats:has(> :hover) > :not(:hover){opacity:.62;filter:saturate(.75)}
+  tbody:has(tr:hover) tr:not(:hover){opacity:.6}
+}
+
+/* ---- detalhes ---- */
+.page-head h1{background:linear-gradient(90deg,var(--green),var(--accent),var(--green));background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 8s linear infinite}
+.empty{animation:orbit 7s linear infinite;translate:0 calc(sin(var(--a)) * 4px)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;animation-delay:0s !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}
+}

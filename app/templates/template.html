@@ -1,0 +1,147 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Django{% endblock %} · Loja Django</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <style id="fx-css">
+    /* efeitos controlados por JS (inércia + seno/cosseno). Mantém só as transições de cor/fundo. */
+    html.fx :is(.card,.dash-card,.stat,.feature,.order,.callout){transition:none !important;will-change:transform}
+    html.fx :is(.btn,.chip,.topbar nav a,.topbar nav button,.brand,.form-links a,.right a,.back a){transition:background .5s cubic-bezier(.37,0,.63,1),color .5s cubic-bezier(.37,0,.63,1),border-color .5s !important;will-change:transform}
+    html.fx :is(.form-links a,.right a,.back a){display:inline-block}
+    html.fx :is(.card,.dash-card,.stat,.feature,.order,.callout,.btn,.chip,.topbar nav a,.topbar nav button,.brand,.form-links a,.right a,.back a):is(:hover,:active){transform:none}
+    html.fx :is(.cards,.grid2,.stats):has(> :hover) > :not(:hover),
+    html.fx tbody:has(tr:hover) tr:not(:hover){opacity:1;filter:none}
+    html.fx tbody tr{transition:background .6s cubic-bezier(.37,0,.63,1)}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="{% url 'index' %}">Django</a>
+  <nav>
+    <a href="{% url 'quem_somos' %}">Quem Somos</a>
+    <a href="{% url 'produtos' %}">Produtos</a>
+    <a href="{% url 'novo_contato' %}">Contato</a>
+    {% if user.is_authenticated %}
+      <a class="cta" href="{% url 'dashboard' %}">Dashboard</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="ghost" type="submit">Sair</button></form>
+    {% else %}
+      <a class="cta" href="{% url 'login' %}">Entrar</a>
+    {% endif %}
+  </nav>
+</div></header>
+<main>
+  {% for m in messages %}<div class="msg {% if m.tags == 'error' %}error{% endif %}">{{ m }}</div>{% endfor %}
+  {% block conteudo %}{% endblock %}
+</main>
+<footer>© Loja Django — Projeto WEB III</footer>
+
+<script id="fx-js">
+/* Hover com inércia: o valor "chega" ao destino aos poucos (suavização exponencial).
+   Enquanto o mouse está sobre o item ele balança com sin()/cos(); cards inclinam seguindo o mouse. */
+(function () {
+  var root = document.documentElement;
+  root.classList.add('fx');
+
+  var RATE = 3.2;     // menor = mais lento (95% do caminho em ~0,9 s)
+  var DIM  = 0.28;    // esmaecer dos vizinhos (0 = desliga, 0.28 = fica com 72% de opacidade)
+  var SAT  = 0.35;    // quanto a cor dos vizinhos também apaga
+  var items = [], running = false, last = 0;
+
+  function make(el, kind, small) {
+    var it = { el: el, kind: kind, small: small, group: null, cur: 0, tgt: 0, dim: 0, dimT: 0,
+               rx: 0, ry: 0, trx: 0, try_: 0, press: 0, pressT: 0 };
+    it.shift = el.classList.contains('order') || el.classList.contains('feature');
+    it.shadow = !small || el.matches('.btn,.chip,.cta,.ghost');
+    items.push(it); bind(el, it); return it;
+  }
+  function siblings(it) { return items.filter(function (o) { return o !== it && o.group && o.group === it.group; }); }
+
+  // itens grandes
+  document.querySelectorAll('.card,.dash-card,.stat,.feature,.order,.callout').forEach(function (el) {
+    var it = make(el, 'lift', false);
+    if (el.parentElement && /\b(cards|grid2|stats)\b/.test(el.parentElement.className)) it.group = el.parentElement;
+  });
+  // botões, links, menu, chips
+  document.querySelectorAll('.btn,.chip,.topbar nav a,.topbar nav button,.brand,.form-links a,.right a,.back a').forEach(function (el) {
+    var it = make(el, 'lift', true);
+    if (el.matches('.chip,.topbar nav a')) it.group = el.parentElement;
+  });
+  // linhas de tabela (só esmaecem)
+  document.querySelectorAll('tbody tr').forEach(function (el) {
+    var it = make(el, 'row', false); it.group = el.parentElement;
+  });
+
+  function bind(el, it) {
+    el.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch') return;
+      it.tgt = 1;
+      siblings(it).forEach(function (o) { o.dimT = 1; });
+      kick();
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (it.small || it.shift || it.kind !== 'lift') return;
+      var r = el.getBoundingClientRect();
+      it.trx = -((e.clientY - r.top) / r.height * 2 - 1) * 5;
+      it.try_ = ((e.clientX - r.left) / r.width * 2 - 1) * 6;
+    });
+    el.addEventListener('pointerleave', function () {
+      it.tgt = 0; it.trx = it.try_ = 0; it.pressT = 0;
+      siblings(it).forEach(function (o) { o.dimT = 0; });
+      kick();
+    });
+    if (it.small) {
+      el.addEventListener('pointerdown', function () { it.pressT = 1; kick(); });
+      el.addEventListener('pointerup',   function () { it.pressT = 0; kick(); });
+    }
+  }
+
+  function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
+
+  function tick(now) {
+    var dt = Math.min((now - last) / 1000, 0.05); last = now;
+    var k = 1 - Math.exp(-RATE * dt), kp = 1 - Math.exp(-14 * dt), t = now / 1000, busy = false;
+
+    items.forEach(function (it) {
+      it.cur   += (it.tgt - it.cur) * k;
+      it.dim   += (it.dimT - it.dim) * k;
+      it.rx    += (it.trx - it.rx) * k;
+      it.ry    += (it.try_ - it.ry) * k;
+      it.press += (it.pressT - it.press) * kp;
+
+      var active = it.cur > 0.003 || it.dim > 0.003 || it.tgt === 1 || it.dimT === 1 || it.press > 0.003;
+      var s = it.el.style;
+      if (!active) {
+        if (it.dirty) { s.transform = s.boxShadow = s.opacity = s.filter = ''; it.dirty = false; }
+        return;
+      }
+      busy = true; it.dirty = true;
+      s.opacity = (1 - it.dim * DIM).toFixed(3);
+      if (it.kind === 'row') return;
+      if (!it.small && it.dim > 0.003) s.filter = 'saturate(' + (1 - it.dim * SAT).toFixed(3) + ')'; else if (s.filter) s.filter = '';
+
+      var c = it.cur, sw = it.small ? 0.4 : 1;
+      var sway = Math.sin(t * 1.8) * c * sw, bob = Math.cos(t * 1.4) * c * sw;     // seno e cosseno
+      var lift = it.small ? 3 : 9, grow = it.small ? 0.06 : 0.03;
+      var x = it.shift ? c * 10 + bob * 1.2 : sway * 1.2;
+      var y = it.shift ? 0 : -c * lift + bob * 1.5;
+      var scale = 1 + c * grow - it.press * 0.08;
+      s.transform = (it.small || it.shift ? '' : 'perspective(900px) ') +
+        'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) ' +
+        (it.small || it.shift ? '' : 'rotateX(' + it.rx.toFixed(2) + 'deg) rotateY(' + it.ry.toFixed(2) + 'deg) ') +
+        'scale(' + scale.toFixed(4) + ')';
+      if (it.shadow) {
+        s.boxShadow = it.small
+          ? '0 ' + (c * 8).toFixed(1) + 'px ' + (c * 18).toFixed(1) + 'px rgba(12,75,51,' + (c * 0.30).toFixed(3) + ')'
+          : '0 ' + (2 + c * 20).toFixed(1) + 'px ' + (6 + c * 34).toFixed(1) + 'px rgba(10,46,32,' + (0.07 + c * 0.15).toFixed(3) + ')';
+      }
+    });
+
+    if (busy) requestAnimationFrame(tick); else running = false;
+  }
+})();
+</script>
+</body>
+</html>
